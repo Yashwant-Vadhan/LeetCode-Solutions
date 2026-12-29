@@ -56,28 +56,58 @@
  */
 
 // @lc code=start
+
 class Solution {
 public:
     void setZeroes(vector<vector<int>>& matrix) {
+        bool firstRowZero = false;
+        bool firstColZero = false;
+
         int rows = matrix.size();
         int cols = matrix[0].size();
-        vector<pair<int, int>> zeroes;
+
+        // Check first row and first column
         for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
+            if (matrix[i][0] == 0)
+                firstColZero = true;
+        }
+
+        for (int j = 0; j < cols; j++) {
+            if (matrix[0][j] == 0)
+                firstRowZero = true;
+        }
+
+        // Mark rows and columns
+        for (int i = 1; i < rows; i++) {
+            for (int j = 1; j < cols; j++) {
                 if (matrix[i][j] == 0) {
-                    zeroes.push_back({i,j});
+                    matrix[i][0] = 0;
+                    matrix[0][j] = 0;
                 }
             }
         }
-        for (auto [r,c] : zeroes) {
-            for (int i = 0; i < rows; i++) {
-                matrix[i][c] = 0;
+
+        // Set marked cells to zero
+        for (int i = 1; i < rows; i++) {
+            for (int j = 1; j < cols; j++) {
+                if (matrix[i][0] == 0 || matrix[0][j] == 0) {
+                    matrix[i][j] = 0;
+                }
             }
-            for (int j = 0; j < cols; j++) {
-                matrix[r][j] = 0;
-            }
+        }
+
+        // Handle first row and column
+        if (firstRowZero) {
+            for (int j = 0; j < cols; j++)
+                matrix[0][j] = 0;
+        }
+
+        if (firstColZero) {
+            for (int i = 0; i < rows; i++)
+                matrix[i][0] = 0;
         }
     }
 };
+
 // @lc code=end
 
